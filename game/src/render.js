@@ -511,7 +511,8 @@ export function createRenderer(canvas, config) {
       blur: 16,
       spacing: 2,
     });
-    drawText(`BEST ${String(state.best).padStart(5, '0')}`, 31, 86, {
+    const bestSoFar = Math.max(state.best, state.score);
+    drawText(`BEST ${String(bestSoFar).padStart(5, '0')}`, 31, 86, {
       size: 15,
       weight: 700,
       color: 'rgba(255, 230, 161, 0.72)',
